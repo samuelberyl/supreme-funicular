@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TAPHY BUILDER 🏆 | Tengeneza Website Bila Code!</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f5f5f5;color:#111;padding-bottom:80px}
+header{background:#111;color:white;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
+header b{font-size:18px}
+header b span{color:#ffcc00}
+header button{background:#ffcc00;color:#111;border:none;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
+.hero{padding:20px 16px;text-align:center;background:white;margin:12px 16px;border-radius:18px;box-shadow:0 2px 10px rgba(0,0,0,0.08)}
+.hero h1{font-size:26px}
+.hero h1 span{color:#ffcc00}
+.hero p{color:#888;font-size:13px;margin:8px 0}
+.tabs{display:flex;gap:8px;padding:12px 16px;overflow-x:auto}
+.tabs button{background:white;border:1px solid #ddd;padding:10px 16px;border-radius:20px;white-space:nowrap;cursor:pointer;font-weight:bold}
+.tabs button.active{background:#111;color:white}
+.section{background:white;border-radius:18px;padding:16px;margin:0 16px 12px;box-shadow:0 2px 10px rgba(0,0,0,0.08)}
+.section h2{margin-bottom:10px}
+label{font-size:12px;font-weight:bold;color:#666;display:block;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;outline:none;font-size:14px;background:#fafafa}
+input:focus,textarea:focus{border-color:#ffcc00;background:white}
+.colors{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.colorOpt{width:40px;height:40px;border-radius:50%;cursor:pointer;border:3px solid transparent}
+.colorOpt.sel{border-color:#111;transform:scale(1.1)}
+.template{display:flex;gap:10px;overflow-x:auto;padding:6px 0}
+.tmpl{min-width:110px;border:2px solid #eee;border-radius:12px;padding:10px;text-align:center;cursor:pointer;font-size:12px}
+.tmpl.sel{border-color:#ffcc00;background:#fffbe0}
+.tmpl span{font-size:28px;display:block}
+.preview{border:2px dashed #ddd;border-radius:16px;overflow:hidden;margin:12px 0;background:white}
+.previewTop{padding:16px;text-align:center;color:white}
+.previewTop h3{font-size:22px}
+.previewBody{padding:16px}
+.previewBody img{width:100%;border-radius:12px;margin:8px 0}
+.btn{border:none;padding:12px;border-radius:12px;font-weight:bold;cursor:pointer;width:100%;margin-top:8px}
+.btnY{background:#ffcc00;color:#111}
+.btnB{background:#111;color:white}
+.btnG{background:#00cc66;color:white}
+.codeBox{background:#111;color:#00ff88;border-radius:12px;padding:14px;font-family:monospace;font-size:12px;line-height:1.6;white-space:pre-wrap;max-height:300px;overflow:auto;margin-top:10px}
+.bottom-nav{position:fixed;bottom:0;left:0;width:100%;background:white;border-top:1px solid #ddd;padding:10px;display:flex;justify-content:space-around;font-size:11px;z-index:30}
+.bottom-nav div{text-align:center;cursor:pointer;color:#888}
+.bottom-nav div.active{color:#111;font-weight:bold}
+.bottom-nav div span{display:block;font-size:22px}
+</style>
+</head>
+<body>
+
+<header><b>🏆 TAPHY <span>BUILDER</span></b><button onclick="showToast('🏆 70/70 DONE!')">70/70!</button></header>
+
+<div class="hero">
+<h1>Tengeneza Website <span>Bila Code! 🏗️</span></h1>
+<p>Chagua Template • Andika Jina • Chagua Rangi • Download!<br>Website yako iko tayari kwa sekunde 30!</p>
+<div style="display:flex;gap:8px;margin-top:12px">
+<button style="background:#ffcc00;color:#111;border:none;padding:11px;flex:1;border-radius:12px;font-weight:bold;cursor:pointer" onclick="document.getElementById('builder').scrollIntoView({behavior:'smooth'})">Start Building →</button>
+<button style="background:#111;color:white;border:none;padding:11px;flex:1;border-radius:12px;font-weight:bold;cursor:pointer" onclick="randomSite()">🎲 Random Site!</button>
+</div>
+</div>
+
+<div class="tabs">
+<button class="active" onclick="filterCat(this,'all')">🏗️ All</button>
+<button onclick="filterCat(this,'builder')">✏️ Builder</button>
+<button onclick="filterCat(this,'preview')">👀 Preview</button>
+<button onclick="filterCat(this,'code')">💻 Code</button>
+</div>
+
+<!-- BUILDER -->
+<div class="section" id="builder" data-cat="builder">
+<h2>✏️ <span>1. Jenga Website Yako!</span></h2>
+
+<label>🎯 Chagua Aina ya Website (Template)</label>
+<div class="template" id="tmplRow">
+<div class="tmpl sel" onclick="pickTmpl(this,'shop','🛍️ Shop','Shop')"><span>🛍️</span><b>Shop</b><br>Duka</div>
+<div class="tmpl" onclick="pickTmpl(this,'food','🍔 Food','Food')"><span>🍔</span><b>Food</b><br>Chakula</div>
+<div class="tmpl" onclick="pickTmpl(this,'church','⛪ Church','Church')"><span>⛪</span><b>Church</b><br>Kanisa</div>
+<div class="tmpl" onclick="pickTmpl(this,'school','🏫 School','School')"><span>🏫</span><b>School</b><br>Shule</div>
+<div class="tmpl" onclick="pickTmpl(this,'music','🎵 Music','Music')"><span>🎵</span><b>Music</b><br>Muziki</div>
+<div class="tmpl" onclick="pickTmpl(this,'portfolio','👨‍💻 Portfolio','Portfolio')"><span>👨‍💻</span><b>Portfolio</b><br>Kazi Zangu</div>
+</div>
+
+<label>🏷️ Jina la Website / Biashara</label>
+<input type="text" id="siteName" value="Taphy Shop" oninput="updatePreview()">
+
+<label>📝 Maelezo (Bio / Slogan)</label>
+<textarea id="siteDesc" rows="2" oninput="updatePreview()">Karibu! Bei nafuu, huduma bora, Homabay! 🇰🇪</textarea>
+
+<label>📞 Namba ya Simu / WhatsApp</label>
+<input type="text" id="sitePhone" value="0712345678" oninput="updatePreview()">
+
+<label>📍 Mahali (Location)</label>
+<input type="text" id="siteLoc" value="Homabay Town" oninput="updatePreview()">
+
+<label>🎨 Chagua Rangi Kuu</label>
+<div class="colors">
+<div class="colorOpt sel" style="background:#ffcc00" onclick="pickColor(this,'#ffcc00','#111')"></div>
+<div class="colorOpt" style="background:#ff0055" onclick="pickColor(this,'#ff0055','white')"></div>
+<div class="colorOpt" style="background:#00cc66" onclick="pickColor(this,'#00cc66','white')"></div>
+<div class="colorOpt" style="background:#0066cc" onclick="pickColor(this,'#0066cc','white')"></div>
+<div class="colorOpt" style="background:#6c5ce7" onclick="pickColor(this,'#6c5ce7','white')"></div>
+<div class="colorOpt" style="background:#111111" onclick="pickColor(this,'#111111','white')"></div>
+<div class="colorOpt" style="background:#ff6600" onclick="pickColor(this,'#ff6600','white')"></div>
+<div class="colorOpt" style="background:#00bcd4" onclick="pickColor(this,'#00bcd4','white')"></div>
+</div>
+
+<label>💰 Bei / Huduma 1</label>
+<input type="text" id="price1" value="Omena - Ksh 200" oninput="updatePreview()">
+<label>💰 Bei / Huduma 2</label>
+<input type="text" id="price2" value="Tilapia - Ksh 500" oninput="updatePreview()">
+<label>💰 Bei / Huduma 3</label>
+<input type="text" id="price3" value="Delivery - Ksh 100" oninput="updatePreview()">
+
+<button class="btn btnY" onclick="updatePreview();showToast('✅ Preview Updated!')">🔄 Update Preview ↓</button>
+</div>
+
+<!-- PREVIEW -->
+<div class="section" data-cat="preview">
+<h2>👀 <span>2. LIVE PREVIEW - Hivi Ndivyo Website Yako Itakavyoonekana!</span></h2>
+<div class="preview" id="livePreview">
+<div class="previewTop" id="pvTop" style="background:#ffcc00;color:#111">
+<div style="font-size:32px" id="pvEmoji">🛍️</div>
+<h3 id="pvName">Taphy Shop</h3>
+<p id="pvDesc" style="font-size:13px;opacity:0.8">Karibu! Bei nafuu, huduma bora, Homabay! 🇰🇪</p>
+</div>
+<div class="previewBody">
+<div style="display:flex;gap:8px">
+<button style="flex:1;background:#111;color:white;border:none;padding:11px;border-radius:10px;font-weight:bold" onclick="showToast('Order!')">🛒 Order Now</button>
+<button style="flex:1;background:#00cc66;color:white;border:none;padding:11px;border-radius:10px;font-weight:bold" onclick="orderWhatsApp()">💬 WhatsApp</button>
+</div>
+<p style="margin:12px 0 6px;font-weight:bold">✨ Huduma Zetu / Menu:</p>
+<div id="pvItems" style="display:flex;flex-direction:column;gap:8px">
+<div style="background:#f5f5f5;padding:12px;border-radius:10px;display:flex;justify-content:space-between"><span id="pvP1">Omena - Ksh 200</span><b>✅</b></div>
+<div style="background:#f5f5f5;padding:12px;border-radius:10px;display:flex;justify-content:space-between"><span id="pvP2">Tilapia - Ksh 500</span><b>✅</b></div>
+<div style="background:#f5f5f5;padding:12px;border-radius:10px;display:flex;justify-content:space-between"><span id="pvP3">Delivery - Ksh 100</span><b>✅</b></div>
+</div>
+<div style="background:#fffbe0;padding:12px;border-radius:10px;margin-top:12px;font-size:13px;line-height:1.6">
+📍 <b id="pvLoc">Homabay Town</b><br>📞 <b id="pvPhone">0712345678</b><br>⭐⭐⭐⭐⭐ 4.9 (120 reviews)
+</div>
+</div>
+</div>
+<button class="btn btnG" onclick="orderWhatsApp()">💬 Order kwa WhatsApp →</button>
+<button class="btn btnB" onclick="shareSite()">📤 Share Website Yangu!</button>
+</div>
+
+<!-- CODE -->
+<div class="section" data-cat="code">
+<h2>💻 <span>3. COPY CODE - Website Yako Tayari!</span></h2>
+<p style="font-size:13px;color:#888">Hii ni code kamili ya website uliyojenga hapo juu. Copy, paste kwa index.html, done!</p>
+<button class="btn btnY" onclick="generateCode()">⚡ Generate My Website Code!</button>
+<button class="btn btnB" onclick="copyGenerated()">📋 Copy Code Yote!</button>
+<button class="btn btnG" onclick="downloadSite()">⬇️ Download index.html!</button>
+<div class="codeBox" id="codeBox">&lt;!-- Bonyeza Generate My Website Code! --&gt;</div>
+</div>
+
+<div class="section" style="background:#111;color:white;text-align:center">
+<h2 style="color:white">🏆 CONGRATULATIONS! 70/70 DONE!</h2>
+<p style="color:#aaa;font-size:13px;line-height:1.8">Umejenga Repos 70!<br>HTML • CSS • JS • Python • Builder<br>Wewe sasa ni Full Developer! 🔥</p>
+<button style="background:#ffcc00;color:#111;border:none;padding:14px 20px;border-radius:12px;font-weight:bold;cursor:pointer;width:100%;margin-top:10px" onclick="showToast('🏆 WEWE NI LEGEND! 70/70!')">🎉 NimeMaliza 70/70!</button>
+</div>
+
+<div style="text-align:center;color:#888;font-size:12px;padding:10px">Taphy Builder • Homabay • Made by Taphy Samson 🇰🇪<br>Jenga • Preview • Download • Share!</div>
+
+<div class="bottom-nav">
+<div class="active"><span>🏆</span>Home</div>
+<div onclick="document.getElementById('builder').scrollIntoView({behavior:'smooth'})"><span>✏️</span>Build</div>
+<div onclick="generateCode()"><span>💻</span>Code</div>
+<div onclick="downloadSite()"><span>⬇️</span>Download</div>
+<div onclick="showToast('🏆 70/70!')"><span>🎉</span>Done</div>
+</div>
+
+<div id="toast" style="position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#111;color:white;padding:10px 18px;border-radius:20px;font-weight:bold;font-size:13px;z-index:100;display:none"></div>
+
+<script>
+let curTmpl='shop', curEmoji='🛍️', curLabel='Shop', curColor='#ffcc00', curText='#111', generated='';
+function showToast(m){ let t=document.getElementById('toast'); t.innerText=m; t.style.display='block'; setTimeout(()=>t.style.display='none',3000); }
+function filterCat(btn,cat){ document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); document.querySelectorAll('.section[data-cat]').forEach(s=>{ s.style.display=(cat==='all'||s.dataset.cat===cat)?'block':'none'; }); }
+function pickTmpl(el,tmpl,emoji,label){ document.querySelectorAll('.tmpl').forEach(t=>t.classList.remove('sel')); el.classList.add('sel'); curTmpl=tmpl; curEmoji=emoji; curLabel=label; updatePreview(); }
+function pickColor(el,color,text){ document.querySelectorAll('.colorOpt').forEach(c=>c.classList.remove('sel')); el.classList.add('sel'); curColor=color; curText=text; updatePreview(); }
+function updatePreview(){
+  let name=document.getElementById('siteName').value||'Taphy Shop';
+  let desc=document.getElementById('siteDesc').value||'Karibu!';
+  let phone=document.getElementById('sitePhone').value||'0712345678';
+  let loc=document.getElementById('siteLoc').value||'Homabay Town';
+  document.getElementById('pvEmoji').innerText=curEmoji;
+  document.getElementById('pvName').innerText=name;
+  document.getElementById('pvDesc').innerText=desc;
+  document.getElementById('pvPhone').innerText=phone;
+  document.getElementById('pvLoc').innerText=loc;
+  document.getElementById('pvP1').innerText=document.getElementById('price1').value;
+  document.getElementById('pvP2').innerText=document.getElementById('price2').value;
+  document.getElementById('pvP3').innerText=document.getElementById('price3').value;
+  let top=document.getElementById('pvTop'); top.style.background=curColor; top.style.color=curText;
+}
+function randomSite(){
+  let sites=[
+    {name:'Mama Beryl Food',desc:'Chakula tamu, bei nafuu! Pilau, Chapati, Omena!',emoji:'🍔',color:'#ff0055',text:'white',p1:'Pilau - Ksh 150',p2:'Chapati - Ksh 50',p3:'Omena - Ksh 200'},
+    {name:'Homabay Church',desc:'Karibu kwa ibada! Jumapili 8am - 12pm',emoji:'⛪',color:'#0066cc',text:'white',p1:'Ibada - Jumapili 8am',p2:'Choir - Jumatano 5pm',p3:'Youth - Jumamosi 2pm'},
+    {name:'Taphy Music',desc:'Nyimbo mpya kila wiki! Subscribe!',emoji:'🎵',color:'#6c5ce7',text:'white',p1:'Nyimbo Mpya - Free',p2:'Video - YouTube',p3:'Show - Ksh 300'},
+    {name:'Taphy Portfolio',desc:'Mimi ni developer kutoka Homabay!',emoji:'👨‍💻',color:'#111',text:'white',p1:'Website - Ksh 5000',p2:'App - Ksh 10000',p3:'Logo - Ksh 1000'}
+  ];
+  let s=sites[Math.floor(Math.random()*sites.length)];
+  document.getElementById('siteName').value=s.name;
+  document.getElementById('siteDesc').value=s.desc;
+  document.getElementById('price1').value=s.p1;
+  document.getElementById('price2').value=s.p2;
+  document.getElementById('price3').value=s.p3;
+  curEmoji=s.emoji; curColor=s.color; curText=s.text;
+  document.getElementById('pvEmoji').innerText=s.emoji;
+  updatePreview(); showToast('🎲 Random Site: '+s.name);
+}
+function generateCode(){
+  let name=document.getElementById('siteName').value||'Taphy Shop';
+  let desc=document.getElementById('siteDesc').value||'Karibu!';
+  let phone=document.getElementById('sitePhone').value||'0712345678';
+  let loc=document.getElementById('siteLoc').value||'Homabay Town';
+  let p1=document.getElementById('price1').value, p2=document.getElementById('price2').value, p3=document.getElementById('price3').value;
+  generated=`<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${name} - ${loc}</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f5f5f5;text-align:center;padding-bottom:40px}
+header{background:${curColor};color:${curText};padding:30px 20px}
+header h1{font-size:32px}
+.card{background:white;margin:16px;border-radius:16px;padding:16px;text-align:left;box-shadow:0 2px 10px rgba(0,0,0,0.08)}
+.card div{background:#f5f5f5;padding:12px;border-radius:10px;margin:6px 0}
+button{background:${curColor};color:${curText};border:none;padding:14px 20px;border-radius:12px;font-weight:bold;width:100%;margin-top:10px;cursor:pointer}
+</style>
+</head>
+<body>
+<header><div style="font-size:40px">${curEmoji}</div><h1>${name}</h1><p>${desc}</p></header>
+<div class="card"><h3>✨ Huduma Zetu</h3><div>${p1}</div><div>${p2}</div><div>${p3}</div></div>
+<div class="card"><p>📍 ${loc}<br>📞 ${phone}<br>⭐⭐⭐⭐⭐ 4.9</p></div>
+<button onclick="window.open('https://wa.me/254${phone.replace(/^0/,'')}?text=Hello ${name}! Nataka ku-order!')">💬 Order kwa WhatsApp</button>
+<p style="color:#888;font-size:12px;margin-top:12px">Made with Taphy Builder • Homabay 🇰🇪</p>
+</body>
+</html>`;
+  document.getElementById('codeBox').innerText=generated;
+  showToast('✅ Code Generated! Copy au Download!');
+}
+function copyGenerated(){ if(!generated){ generateCode(); } navigator.clipboard.writeText(generated).then(()=>showToast('📋 Code Copied! Paste kwa index.html!')).catch(()=>{ prompt('Copy hii:',generated); }); }
+function downloadSite(){ if(!generated){ generateCode(); } let blob=new Blob([generated],{type:'text/html'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='index.html'; a.click(); showToast('⬇️ Downloaded index.html!'); }
+function orderWhatsApp(){ let name=document.getElementById('siteName').value||'Taphy Shop'; let phone=document.getElementById('sitePhone').value||'0712345678'; let waPhone='254'+phone.replace(/^0/,'').replace(/[^0-9]/g,''); window.open('https://wa.me/'+waPhone+'?text='+encodeURIComponent('Hello '+name+'! Nataka ku-order!')); }
+function shareSite(){ let name=document.getElementById('siteName').value||'Taphy Shop'; if(navigator.share){ navigator.share({title:name,text:'Angalia website yangu: '+name,url:window.location.href}); } else { copyGenerated(); showToast('📋 Link Copied! Share!'); } }
+updatePreview();
+</script>
+</body>
+</html>
